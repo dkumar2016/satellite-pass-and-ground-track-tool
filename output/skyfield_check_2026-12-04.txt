@@ -1,0 +1,10 @@
+﻿NORAD 25544: from cache
+ISS (ZARYA), TLE epoch 2026-12-04 13:17 UTC
+passtool found 5 passes, Skyfield found 5
+
+AOS (UTC)               dAOS s  dTCA s  dLOS s  dMaxEl deg
+2026-12-05 00:37:41        0.4     0.3    -0.5       0.002
+2026-12-05 15:44:35        0.2    -0.3     0.1      -0.000
+2026-12-05 17:19:00       -0.1    -0.2    -0.0       0.002
+2026-12-05 18:57:59        0.2     0.3     0.2       0.000
+2026-12-05 22:13:44        0.1     0.1     0.1      -0.000

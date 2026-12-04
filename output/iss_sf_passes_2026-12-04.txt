@@ -1,0 +1,10 @@
+﻿NORAD 25544: from cache
+ISS (ZARYA)  TLE epoch 2026-12-04 13:17 UTC  (age 10.3 h)
+Passes over San Francisco above 10 deg, next 24 h from 2026-12-04 23:32 UTC
+
+AOS (local)         TCA (local)         LOS (local)          Max el deg     Dur
+Fri 16:37:41        Fri 16:40:57        Fri 16:44:12               55.8    6.5m
+Sat 07:44:35        Sat 07:45:56        Sat 07:47:16               12.0    2.7m
+Sat 09:19:00        Sat 09:22:18        Sat 09:25:36               61.7    6.6m
+Sat 10:57:58        Sat 10:59:36        Sat 11:01:14               12.9    3.3m
+Sat 14:13:43        Sat 14:15:37        Sat 14:17:31               14.2    3.8m
