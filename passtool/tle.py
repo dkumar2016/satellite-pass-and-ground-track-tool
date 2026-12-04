@@ -15,6 +15,9 @@ from datetime import datetime, timedelta, timezone
 
 import requests
 
+import numpy as np
+from sgp4.api import Satrec, jday
+
 CELESTRAK_GP_URL = "https://celestrak.org/NORAD/elements/gp.php"
 
 CACHE_DIR = Path(__file__).resolve().parent.parent / "cache"
@@ -119,3 +122,24 @@ def decode_tle(line1: str, line2: str) -> DecodedTLE:
         mean_motion_rev_per_day=float(line2[52:63]),
         bstar_per_earth_radii=bstar,
     )
+
+
+def tle_age_hours(epoch_utc: datetime, now_utc: datetime | None = None) -> float:
+    """Hours between the TLE epoch and now (or a given time)."""
+    if now_utc is None:
+        now_utc = datetime.now(timezone.utc)
+    return (now_utc - epoch_utc).total_seconds() / 3600
+
+
+def sgp4_states(line1: str, line2: str, times_utc: list[datetime]) -> tuple[np.ndarray, np.ndarray]:
+    """TEME position (km) and velocity (km/s) at each UTC time, via SGP4."""
+    sat = Satrec.twoline2rv(line1, line2)
+    r_list, v_list = [], []
+    for t in times_utc:
+        jd, fr = jday(t.year, t.month, t.day, t.hour, t.minute, t.second + t.microsecond / 1e6)
+        e, r, v = sat.sgp4(jd, fr)
+        if e != 0:
+            raise RuntimeError(f"SGP4 error code {e} at {t.isoformat()}")
+        r_list.append(r)
+        v_list.append(v)
+    return np.array(r_list), np.array(v_list)

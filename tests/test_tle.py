@@ -1,10 +1,21 @@
-import pytest
+import math
+from datetime import timedelta
 from pathlib import Path
 
-from passtool.tle import build_url, _split_tle_text, tle_checksum, decode_tle
-
-import math
+import numpy as np
+import pytest
 from sgp4.api import Satrec
+
+from passtool.tle import (
+    build_url,
+    _split_tle_text,
+    tle_checksum,
+    decode_tle,
+    tle_age_hours,
+    sgp4_states,
+)
+
+
 
 FIXTURE = Path(__file__).parent / "fixtures" / "iss.tle"
 
@@ -72,3 +83,26 @@ def test_decode_rejects_short_line():
     with pytest.raises(ValueError):
         decode_tle(line1[:68], line2)
 
+def test_sgp4_state_at_epoch_is_physical():
+    name, line1, line2 = load_fixture_lines()
+    epoch = decode_tle(line1, line2).epoch_utc
+    r, v = sgp4_states(line1, line2, [epoch])
+    altitude_km = np.linalg.norm(r[0]) - 6378.137
+    speed_km_s = np.linalg.norm(v[0])
+    assert 380 < altitude_km < 440
+    assert 7.5 < speed_km_s < 7.8
+
+
+def test_sgp4_states_shape_for_many_times():
+    name, line1, line2 = load_fixture_lines()
+    epoch = decode_tle(line1, line2).epoch_utc
+    times = [epoch + timedelta(minutes=m) for m in range(0, 100, 10)]
+    r, v = sgp4_states(line1, line2, times)
+    assert r.shape == (10, 3)
+    assert v.shape == (10, 3)
+
+
+def test_tle_age_hours_with_fixed_now():
+    name, line1, line2 = load_fixture_lines()
+    epoch = decode_tle(line1, line2).epoch_utc
+    assert tle_age_hours(epoch, now_utc=epoch + timedelta(hours=6)) == 6
