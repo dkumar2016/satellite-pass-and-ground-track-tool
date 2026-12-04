@@ -1,5 +1,7 @@
 # satellite-pass-and-ground-track-tool
 
+[![tests](https://github.com/dkumar2016/satellite-pass-and-ground-track-tool/actions/workflows/tests.yml/badge.svg)](https://github.com/dkumar2016/satellite-pass-and-ground-track-tool/actions/workflows/tests.yml)
+
 Satellite pass prediction, ground tracks and eclipse detection from real TLEs: when a satellite is visible from a ground station, where it is over the Earth, and when it is in Earth's shadow. Results are validated against Skyfield.
 
 **Status:** pass prediction works and is validated. TLEs are fetched from CelesTrak (cached), checked and decoded by hand, propagated with SGP4, converted to look angles from a ground station, and turned into AOS / TCA / LOS pass tables that agree with Skyfield to under a second. Ground tracks, eclipses and the multi-station case study are next.
