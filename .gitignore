@@ -7,4 +7,4 @@ scratch_*.py
 .ipynb_checkpoints/
 # Downloaded ephemerides and TLE caches (re-fetched, not committed)
 *.bsp
-data/cache/
+cache/
